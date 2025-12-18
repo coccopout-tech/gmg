@@ -1,0 +1,133 @@
+
+
+body {
+  font-family: 'Arial Black', Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--dark);
+  color: var(--light-grey);
+  line-height: 1.6;
+}
+
+/* Header & Navigation */
+.top-bar {
+  background: black;
+  border-bottom: 4px solid var(--lime);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  max-height: 120px;
+  width: auto;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* All navigation links - force lime green forever, no underline */
+.nav-container a,
+.nav-container a:link,
+.nav-container a:visited,
+.nav-container a:hover,
+.nav-container a:active {
+  color: var(--lime) !important;
+  padding: 10px 20px;
+  text-decoration: none !important;
+  font-size: 18px;
+  text-transform: uppercase;
+  transition: opacity 0.3s ease;
+  position: relative;
+}
+
+.nav-container a:hover {
+  opacity: 0.8;
+}
+
+/* Active page underline */
+.nav-container a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 4px;
+  background: var(--lime);
+}
+
+/* Content sections */
+.content {
+  padding: 100px 20px;
+  max-width: 1200px;
+  margin: auto;
+  background: var(--grey);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.content h2 {
+  color: var(--lime);
+  text-transform: uppercase;
+  font-size: 36px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+/* Request Quote button on all pages */
+.request-quote-btn {
+  display: block;
+  width: 300px;
+  margin: 60px auto 20px;
+  padding: 20px;
+  background: var(--lime);
+  color: black;
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.request-quote-btn:hover {
+  background: white;
+}
+
+/* Footer */
+footer {
+  background: black;
+  color: var(--light-grey);
+  padding: 40px;
+  border-top: 4px solid var(--lime);
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .top-bar {
+      flex-direction: column;
+      gap: 20px;
+      padding: 20px;
+  }
+  .logo {
+      max-height: 100px;
+  }
+  .nav-container {
+      gap: 20px;
+      flex-direction: column;
+      align-self: flex-end;
+  }
+  .request-quote-btn {
+      width: 90%;
+  }
+}
